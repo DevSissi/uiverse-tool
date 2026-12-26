@@ -31,7 +31,7 @@ fi
 echo "target resolution"
 node --input-type=module -e "import { resolveTarget } from './lib/convert.js'; console.log(resolveTarget('jsx'));" | grep -qx react
 
-echo "html to jsx conversion"
+echo "component conversion"
 node --input-type=module - <<'JS'
 import { generateCode } from './lib/convert.js';
 
@@ -129,6 +129,23 @@ check('missing type', react({ type: null, html: '<i></i>' }).includes('const Com
 const litLeadingDigit = generateCode('lit', { type: '3d-card', html: '<i></i>', css: '', isTailwind: true }).code;
 check('lit class identifier', /^export class My[A-Za-z0-9]+ extends LitElement \{$/m.test(litLeadingDigit));
 check('lit custom element name', litLeadingDigit.includes("@customElement('my-3d-card')"));
+
+const tailwind = {
+  type: 'button',
+  html: String.raw`<button class="hover:p-2.5 before:content-['a\_b']">Go</button>`,
+  css: String.raw`.hover\:p-2\.5:hover { padding: 0.625rem; }`,
+  isTailwind: true,
+};
+const litTailwind = generateCode('lit', tailwind).code;
+check('lit imports css for Tailwind', litTailwind.includes("import { LitElement, html, css } from 'lit'"));
+check('lit scopes Tailwind to the shadow root', litTailwind.includes('static styles = css`'));
+check('lit preserves escaped selectors', litTailwind.includes(String.raw`.hover\\:p-2\\.5:hover`));
+check('lit preserves escaped class names', litTailwind.includes(String.raw`before:content-['a\\_b']`));
+check('lit omits empty styles', !generateCode('lit', { ...tailwind, css: ' ' }).code.includes('static styles'));
+check('react uses global Tailwind', !react(tailwind).includes('styled-components'));
+for (const target of ['vue', 'svelte']) {
+  check(`${target} uses global Tailwind`, !generateCode(target, tailwind).code.includes('<style'));
+}
 
 // Styles are omitted rather than emitted blank.
 const bare = { type: 'button', html: '<b>x</b>', css: '', isTailwind: false };

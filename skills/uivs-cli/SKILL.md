@@ -55,7 +55,7 @@ URL input only accepts `uiverse.io` and `www.uiverse.io`. Bare input must be `au
 - `react` / `jsx` / `tsx` parses HTML with `parse5` and emits JSX; non-Tailwind components wrap CSS in a styled-components `StyledWrapper`; Tailwind components use plain JSX.
 - `vue` emits an SFC with scoped CSS unless the component is Tailwind.
 - `svelte` emits markup plus a `<style>` block unless Tailwind.
-- `lit` emits a `LitElement` with CSS or no styles for Tailwind.
+- `lit` 将 Uiverse 返回的非空 CSS 写入 `LitElement` 的 `static styles`，包括 Tailwind 样式，因为页面的全局选择器无法匹配 Shadow DOM 内的元素。
 
 Preserve the generated-code contract when editing `lib/convert.js`: `target`, `language`, `code`, plus the metadata added by `bin/uivs.js`. Keep the converter on `parse5`; do not reintroduce `htmltojsx`.
 
@@ -86,7 +86,7 @@ For live commands, require real parsed output: JSON with a `postId`, non-empty `
 ## Invariants
 
 - Never print results with `process.exit` still pending: `bin/uivs.js` awaits the stdout drain so piped output cannot be truncated.
-- Source HTML/CSS embedded in tagged templates must pass through `escapeTemplate`, which neutralizes backticks and `${` while leaving CSS backslash escapes raw.
+- 嵌入模板字符串的 HTML 和 CSS 通过 `escapeTemplate` 转义反引号和 `${`。Lit 使用 `escapeLitTemplate` 先转义反斜杠，保留选择器和类名中的原始字符。
 - `type` from Uiverse is untrusted: derive JS identifiers with `componentName` and custom-element names with `customElementName`.
 
 ## Reference
