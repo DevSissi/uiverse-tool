@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="uivs — Uiverse components in your terminal">uivs — 在终端获取 Uiverse 组件</title>
+  <meta name="description" content="用 uivs 搜索 Uiverse 组件，提取 HTML 和 CSS，或生成 React、Vue、Svelte 和 Lit 代码。">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="./assets/style.css">
+  <script src="./assets/examples.js" defer></script>
+  <script src="./assets/main.js" defer></script>
+</head>
+<body id="top">
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="external" viewBox="0 0 24 24">
+      <path d="M5 19 19 5M6 5h13v13"/>
+    </symbol>
+    <symbol id="copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="13" height="13" rx="2.5"/>
+      <path d="M15.5 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9.5a2 2 0 0 0 2 2h1"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 24 24">
+      <path d="m4 12 5 5L20 6"/>
+    </symbol>
+    <symbol id="open-code" viewBox="0 0 24 24">
+      <path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M6 18 18 6"/>
+    </symbol>
+  </svg>
+  <header>
+    <nav class="wrap">
+      <div class="identity">
+        <a class="brand" href="#top"><img src="./assets/mark.svg" alt="" width="36" height="36">uivs</a>
+        <a class="version" href="https://www.npmjs.com/package/@cissibot/uivs">v0.4.0</a>
+      </div>
+      <a href="#examples" data-en="Examples">组件示例</a>
+      <a href="#features" data-en="About uivs">工具介绍</a>
+      <a class="docs" href="https://github.com/DevSissi/uiverse-tool/blob/main/README.zh-CN.md">
+        <span data-en="Docs">使用文档</span><svg aria-hidden="true"><use href="#external"/></svg>
+      </a>
+      <a class="language" href="?lang=en" hreflang="en" aria-label="Switch to English">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <ellipse cx="12" cy="12" rx="4.5" ry="10"/>
+          <path d="M2 12h20"/>
+        </svg>
+        <span data-en="中文">EN</span>
+      </a>
+      <a class="github" href="https://github.com/DevSissi/uiverse-tool">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.8-.25.8-.56l-.02-2.17c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.11-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.48.12-3.08 0 0 .98-.31 3.19 1.2a11.12 11.12 0 0 1 5.82 0c2.22-1.51 3.19-1.2 3.19-1.2.64 1.6.24 2.79.12 3.08.75.82 1.2 1.86 1.2 3.13 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16l-.01 3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+        </svg>
+        GitHub
+      </a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="headline">
+      <div class="intro">
+        <h1 id="headline"><span data-en="Uiverse components">一条命令导出</span> <span class="accent" data-en="in one command">Uiverse 组件</span></h1>
+        <p data-en="Use uivs to search Uiverse from your terminal. Export HTML and CSS or generate a React, Vue, Svelte or Lit component.">用 uivs 在终端搜索组件，获取 HTML 和 CSS，或直接生成 React、Vue、Svelte 和 Lit 代码。</p>
+        <div class="command install">
+          <code>npm install -g @cissibot/uivs</code>
+          <button type="button" aria-label="复制安装命令" data-label="Copy install command"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+        </div>
+        <a class="requirements docs" href="https://github.com/DevSissi/uiverse-tool/blob/main/README.zh-CN.md#安装">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.4"/>
+          </svg>
+          <span data-en="Node.js 18+ and either uv or Python 3.10+ with curl_cffi">需要 Node.js 18+，另需 uv 或 Python 3.10+（含 curl_cffi）</span>
+        </a>
+      </div>
+      <img class="keys" src="./assets/keys.svg#react" width="720" height="480" alt="">
+    </section>
+
+    <section id="examples" aria-labelledby="examples-title">
+      <div class="examples-heading">
+        <h2 id="examples-title" data-en="Examples">组件示例</h2>
+        <div class="components" role="group" aria-labelledby="examples-title">
+          <button type="button" data-id="switch" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><circle cx="15.5" cy="12" r="2.5" fill="currentColor"/></svg><span data-en="Switch">昼夜开关</span><span class="marker" aria-hidden="true"></span>
+          </button>
+          <button type="button" data-id="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 9 12 5-5 2-2 5ZM4 4l2 2m4-4v3M2 10h3m8-4 2-2M4 15l2-2"/></svg><span data-en="Button">按钮</span>
+          </button>
+          <button type="button" data-id="rating" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.07 6.24 6.9 1-5 4.87 1.18 6.88L12 17.74l-6.15 3.25L7 14.11 2 9.24l6.92-1Z"/></svg><span data-en="Rating">星级评分</span>
+          </button>
+          <button type="button" data-id="input" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><span data-en="Search box">搜索框</span>
+          </button>
+          <button type="button" data-id="checkbox" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m7.5 12 3 3 6-6"/></svg><span data-en="Checkbox">复选框</span>
+          </button>
+          <button type="button" data-id="loader" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><span data-en="Loader">加载动画</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <div class="preview">
+          <div class="preview-heading">
+            <span data-en="Live preview">交互预览</span>
+            <span id="hint"></span>
+            <button type="button" id="playback" hidden></button>
+          </div>
+          <div id="stage"></div>
+          <a class="credit" href="https://uiverse.io/Galahhad/strong-squid-82" target="_blank" rel="noopener">
+            <span>Galahhad/strong-squid-82</span><svg aria-hidden="true"><use href="#external"/></svg>
+          </a>
+          <svg class="flow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </div>
+
+        <div class="output">
+          <div class="targets" role="group" aria-label="输出格式">
+            <button type="button" data-ext="jsx" aria-pressed="true">React<span class="marker" aria-hidden="true"></span></button>
+            <button type="button" data-ext="vue" aria-pressed="false">Vue</button>
+            <button type="button" data-ext="svelte" aria-pressed="false">Svelte</button>
+            <button type="button" data-ext="ts" aria-pressed="false">Lit</button>
+            <button type="button" data-ext="html" aria-pressed="false">HTML</button>
+            <button type="button" data-ext="css" aria-pressed="false">CSS</button>
+          </div>
+          <div class="file-row">
+            <b class="filename">Switch.jsx</b>
+            <button type="button" id="show-code">
+              <svg aria-hidden="true"><use href="#open-code"/></svg><span data-en="View full code">查看完整代码</span>
+            </button>
+            <button type="button" class="copy-source" data-label="Copy full code" aria-label="复制完整代码"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+          </div>
+          <pre id="excerpt" aria-label="代码节选" data-label="Code excerpt"></pre>
+        </div>
+
+        <div class="command export">
+          <code aria-live="polite" aria-atomic="true">uivs <b id="target">react</b> <span id="source">Galahhad/strong-squid-82</span> <b class="filename">Switch.jsx</b></code>
+          <button type="button" aria-label="复制导出命令" data-label="Copy export command"><svg aria-hidden="true"><use href="#copy"/></svg><span data-en="Copy command">复制命令</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="about-title">
+      <div class="about">
+        <h2 id="about-title" data-en="About uivs">工具介绍</h2>
+        <p data-en="uivs is a command-line tool for finding components by tag, style or creator. It fetches source code over HTTP without launching a browser or downloading Chromium.">uivs 是一款命令行工具，支持按标签、样式或作者搜索组件。它通过 HTTP 获取源码，无需启动浏览器或下载 Chromium。</p>
+        <p data-en="Use a Uiverse URL or author/slug. Add a filename to save the source or omit it to get JSON with the code, author and tags for your scripts.">输入完整链接或「作者名/组件名」即可导出。指定文件名可保存源码，省略文件名则输出包含源码、作者和标签的 JSON，方便脚本处理。</p>
+        <a class="docs" href="https://github.com/DevSissi/uiverse-tool/blob/main/README.zh-CN.md"><span data-en="Read the docs">阅读使用文档</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <div class="recipes">
+        <h3 data-en="More commands">更多命令</h3>
+        <div class="command">
+          <span data-en="Search">搜索组件</span>
+          <code id="search-command">uivs search switch --limit 5</code>
+          <button type="button" aria-label="复制命令 · 搜索组件" data-label="Copy command – Search"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+        </div>
+        <div class="command">
+          <span data-en="Metadata">查看信息</span>
+          <code id="info-command">uivs info Galahhad/strong-squid-82</code>
+          <button type="button" aria-label="复制命令 · 查看信息" data-label="Copy command – Metadata"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+        </div>
+        <div class="command">
+          <span data-en="Tags">查看标签</span>
+          <code id="tags-command">uivs tags Galahhad/strong-squid-82</code>
+          <button type="button" aria-label="复制命令 · 查看标签" data-label="Copy command – Tags"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+        </div>
+        <div class="command">
+          <span data-en="JSON output">输出 JSON</span>
+          <code id="json-command">uivs react Galahhad/strong-squid-82</code>
+          <button type="button" aria-label="复制命令 · 输出 JSON" data-label="Copy command – JSON output"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog aria-labelledby="code-title" closedby="any">
+    <div class="file-row">
+      <b class="filename" id="code-title">Switch.jsx</b>
+      <button type="button" class="copy-source"><svg aria-hidden="true"><use href="#copy"/></svg><span data-en="Copy code">复制代码</span></button>
+      <button type="button" id="close-code" aria-label="关闭" data-label="Close" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <pre id="full-code" tabindex="0"></pre>
+    <div class="notice" role="status"></div>
+  </dialog>
+  <footer class="wrap">
+    <span>© 2026 CissiBot</span>
+    <a href="https://github.com/DevSissi/uiverse-tool/blob/main/LICENSE">MIT License</a>
+    <a href="https://www.npmjs.com/package/@cissibot/uivs">npm <svg aria-hidden="true"><use href="#external"/></svg></a>
+  </footer>
+  <div class="notice" role="status"></div>
+</body>
+</html>

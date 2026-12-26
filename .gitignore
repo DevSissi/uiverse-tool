@@ -3,3 +3,4 @@ node_modules/
 /AGENTS.md
 /docs/agents/
 /.code-review-graph/
+/dist/uivs-preview.html

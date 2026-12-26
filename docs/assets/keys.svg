@@ -1,0 +1,348 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" fill="none">
+  <title>uivs</title>
+  <style>
+    /* 键帽和底座会遮挡路径两端，按可见区间设置连线和光点共用的行程。 */
+    .far { --from: 70; --to: 17; }
+    .near { --from: 87; --to: 24; }
+    .raw { --from: 100; --to: 0; color: #c4a5ff; }
+    .port { --base: #beb6e5; color: var(--base); }
+    .port:is(:target, :has(:target)), #language:target ~ .port {
+      color: var(--signal);
+      --lit: 1;
+    }
+    .ring { opacity: var(--lit, 0); }
+    .raw:is(:target, :has(:target)) { color: #a3ffed; --lit: .85; }
+    .base-line { stroke: var(--base); stroke-width: 2.8; }
+    .trace, .packet { display: none; stroke: currentColor; stroke-linecap: round; }
+    .port:is(:target, :has(:target)) .trace, #language:target ~ .port .trace {
+      display: block;
+      stroke-width: 3.8;
+    }
+    .packet { stroke-dasharray: .1 99.9; opacity: 0; }
+    @media (prefers-color-scheme: dark) {
+      .port { --base: #7264ad; }
+      #grid-field { opacity: .16; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .port:target .trace, #language:target ~ .port .trace {
+        stroke-dasharray: 100;
+        animation: connect .86s linear;
+      }
+      .raw:target .trace { display: block; stroke-width: 3; stroke-dasharray: 100; animation: sweep 1s linear both; }
+      :target .packet, #language:target ~ .port .packet { display: block; animation: transmit 3.3s linear infinite; }
+      .port:target .cap, #language:target ~ .port .cap { animation: tap .36s .7s ease-in-out; }
+      /* 切换片段时浏览器会复用 SVG，旧的按键回弹不能延续到下一次选择。 */
+      .port:not(:target):not(#language:target ~ .port) .cap { transform: none !important; }
+      .trace:target { stroke-dashoffset: 0 !important; }
+      @keyframes connect {
+        from { stroke-dashoffset: var(--from); }
+        96% { stroke-dashoffset: var(--to); }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes transmit {
+        from { stroke-dashoffset: var(--from); opacity: 0; }
+        3%, 22% { opacity: 1; }
+        25%, to { stroke-dashoffset: var(--to); opacity: 0; }
+      }
+      @keyframes sweep {
+        from { stroke-dashoffset: 100; opacity: .25; }
+        75% { opacity: 1; }
+        to { stroke-dashoffset: 0; opacity: 0; }
+      }
+      @keyframes tap {
+        0%, 100% { transform: translateY(0); }
+        40% { transform: translateY(7px); }
+        80% { transform: translateY(-1px); }
+      }
+    }
+  </style>
+  <defs>
+    <pattern id="grid" x="0" y="0" width="72" height="42" patternUnits="userSpaceOnUse">
+      <path d="M0 0 72 42M72 0 0 42" stroke="#baaef0"/>
+      <circle cx="36" cy="21" r="1.6" fill="#866cdb"/>
+    </pattern>
+    <radialGradient id="fade">
+      <stop offset=".48" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="vignette">
+      <ellipse cx="360" cy="245" rx="370" ry="242" fill="url(#fade)"/>
+    </mask>
+    <radialGradient id="bounce">
+      <stop stop-color="#7c4aff" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#814bff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="silver">
+      <stop stop-color="#aca6d0"/>
+      <stop offset=".03" stop-color="#ebe9fb"/>
+      <stop offset=".24" stop-color="#f7f5ff"/>
+      <stop offset=".43" stop-color="#dbd8f1"/>
+      <stop offset=".49" stop-color="#eeecff"/>
+      <stop offset=".56" stop-color="#b6b1d9"/>
+      <stop offset=".85" stop-color="#dad6ef"/>
+      <stop offset=".96" stop-color="#dfddf8"/>
+      <stop offset="1" stop-color="#aca5d0"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1=".88" y1=".94" x2=".27" y2=".1">
+      <stop stop-color="#e7e5f6"/>
+      <stop offset=".38" stop-color="#fbfaff"/>
+      <stop offset=".9" stop-color="#fff"/>
+      <stop offset="1" stop-color="#f7f5ff"/>
+    </linearGradient>
+    <linearGradient id="bevel" x2=".12" y2="1">
+      <stop stop-color="#d2cfeb"/>
+      <stop offset=".38" stop-color="#ece8f8"/>
+      <stop offset=".62" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#8b7cce"/>
+      <stop offset=".055" stop-color="#bdb2ed"/>
+      <stop offset=".43" stop-color="#aaa0df"/>
+      <stop offset=".52" stop-color="#c5b9ff"/>
+      <stop offset=".64" stop-color="#8273c1"/>
+      <stop offset="1" stop-color="#b1a5e4"/>
+    </linearGradient>
+    <linearGradient id="uv">
+      <stop stop-color="#491bbd"/>
+      <stop offset=".04" stop-color="#9964ff"/>
+      <stop offset=".18" stop-color="#7e44fe"/>
+      <stop offset=".42" stop-color="#6735ed"/>
+      <stop offset=".475" stop-color="#8258f2"/>
+      <stop offset=".51" stop-color="#602de1"/>
+      <stop offset=".56" stop-color="#4614c5"/>
+      <stop offset=".8" stop-color="#4b11d5"/>
+      <stop offset=".965" stop-color="#632af7"/>
+      <stop offset="1" stop-color="#4412c3"/>
+    </linearGradient>
+    <linearGradient id="cap" x1=".13" y1=".1" x2=".76" y2="1">
+      <stop stop-color="#b49aff"/>
+      <stop offset=".3" stop-color="#8c5fff"/>
+      <stop offset=".67" stop-color="#7139ff"/>
+      <stop offset="1" stop-color="#5722e3"/>
+    </linearGradient>
+    <linearGradient id="key-edge" x1=".1" y1=".12" x2=".49" y2="1">
+      <stop stop-color="#eadaff"/>
+      <stop offset=".4" stop-color="#976cff"/>
+      <stop offset=".75" stop-color="#8952fb"/>
+      <stop offset="1" stop-color="#b297ff"/>
+    </linearGradient>
+    <linearGradient id="light-strip">
+      <stop stop-color="#7047ee"/>
+      <stop offset=".1" stop-color="#c4a2ff"/>
+      <stop offset=".44" stop-color="#ac86ff"/>
+      <stop offset=".5" stop-color="#e1cfff"/>
+      <stop offset=".56" stop-color="#7d4cfb"/>
+      <stop offset=".94" stop-color="#8150ff"/>
+      <stop offset="1" stop-color="#5528e7"/>
+    </linearGradient>
+    <linearGradient id="mint" x2=".85" y2="1">
+      <stop stop-color="#dbfff7"/>
+      <stop offset="1" stop-color="#63ffe6"/>
+    </linearGradient>
+    <filter id="air" x="-40%" y="-70%" width="180%" height="260%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-50%" width="160%" height="200%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="bloom" x="-50%" y="-75%" width="200%" height="250%">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+    <path id="face" d="m-144-16 116-67q28-16 56 0l116 67q28 16 0 32L28 83q-28 16-56 0l-116-67q-28-16 0-32Z"/>
+    <path id="wall" d="M-158-22H158V0q0 8-14 16L28 83q-28 16-56 0l-116-67q-14-8-14-16Z"/>
+    <path id="body" d="M-145-52H145l12.7 48Q160 7 144 16L28 83q-28 16-56 0l-116-67Q-160 7-157.7-4Z"/>
+    <g id="plate">
+      <use href="#face" y="24" fill="url(#edge)" stroke="#c6c2e6" stroke-width="1.5"/>
+      <use href="#wall" y="22" fill="url(#silver)"/>
+      <use href="#face" y="2" fill="url(#silver)" stroke="white" stroke-opacity=".9" stroke-width="2"/>
+      <use href="#face" fill="url(#ivory)" stroke="url(#bevel)" stroke-width="2"/>
+    </g>
+    <g id="mount">
+      <use href="#face" y="84" fill="#4d378f" opacity=".34" filter="url(#air)"/>
+      <use href="#face" y="71" fill="url(#edge)" stroke="currentColor" stroke-width="2"/>
+      <use href="#wall" y="67" fill="url(#silver)"/>
+      <use href="#face" y="58" fill="#d6d1f2" stroke="#f5f2ff" stroke-width="4"/>
+      <use href="#wall" class="ring" y="64" fill="currentColor"/>
+      <use href="#face" class="ring" y="59" fill="currentColor" stroke="currentColor" stroke-width="4"/>
+    </g>
+    <g id="small-cap">
+      <use href="#face" y="54" fill="url(#edge)"/>
+      <use href="#body" y="50" fill="url(#silver)" stroke="url(#edge)" stroke-width="1.3"/>
+      <use href="#face" transform="translate(0 4) scale(.92)" fill="#efedf8" stroke="#fff" stroke-width="3"/>
+      <use href="#face" transform="scale(.92)" fill="url(#ivory)" stroke="url(#bevel)" stroke-width="2.5"/>
+    </g>
+    <path id="far" pathLength="100" d="M274 288 155 220q-12-7 0-14l25-14q12-7 0-14l-78-45"/>
+    <path id="near" pathLength="100" d="M315 345 256 379q-12 7-24 0l-32-18q-12-7-24 0l-74 43"/>
+    <path id="rim" pathLength="100" d="M0 86Q13 86 26 79L119 25"/>
+    <g id="light-far">
+      <use href="#far" stroke-width="29" opacity=".72" filter="url(#soft)"/>
+      <use href="#far" stroke-width="15"/>
+      <use href="#far" stroke-width="7" stroke="white"/>
+    </g>
+    <g id="light-near">
+      <use href="#near" stroke-width="29" opacity=".72" filter="url(#soft)"/>
+      <use href="#near" stroke-width="15"/>
+      <use href="#near" stroke-width="7" stroke="white"/>
+    </g>
+    <g id="light-rim">
+      <use href="#rim" stroke-width="29" opacity=".72" filter="url(#soft)"/>
+      <use href="#rim" stroke-width="15"/>
+      <use href="#rim" stroke-width="7" stroke="white"/>
+    </g>
+    <g id="via">
+      <ellipse rx="8" ry="5.5" fill="white" stroke="currentColor" stroke-width="2"/>
+      <ellipse rx="4" ry="2.7" fill="currentColor"/>
+    </g>
+    <path id="plus" d="M-5 0H5M0 5V-5" stroke="#ad93ff" stroke-width="2" stroke-linecap="round"/>
+    <path id="u" d="M15 19.5v12c0 3.6 1.1 5.3 4.2 7.1l9.3 5.3q3.5 2 7 0l9.3-5.3C47.9 36.8 49 35.1 49 31.5v-12" stroke-linecap="round" stroke-width="8.5"/>
+    <path id="prompt" d="m28 12 9 8.5-9 8.5" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.8"/>
+    <path id="html-symbol" d="m-10-8-10 8 10 8M4-13-4 13M10-8l10 8-10 8"/>
+    <path id="css-symbol" d="M-6-13q-8 0-8 6 0 7-6 7 6 0 6 7 0 6 8 6M6-13q8 0 8 6 0 7 6 7-6 0-6 7 0 6-8 6"/>
+  </defs>
+  <ellipse cx="360" cy="246" rx="355" ry="221" fill="url(#bounce)" opacity=".5"/>
+  <rect id="grid-field" width="720" height="480" fill="url(#grid)" mask="url(#vignette)" opacity=".3"/>
+  <use href="#plus" x="248" y="63"/>
+  <use href="#plus" x="51" y="247"/>
+  <use href="#plus" x="669" y="220"/>
+  <use href="#plus" x="462" y="414"/>
+  <g fill="#9268ff">
+    <circle cx="478" cy="77" r="3.5"/>
+    <circle cx="102" cy="216" r="2.5"/>
+    <circle cx="598" cy="242" r="3"/>
+    <circle cx="231" cy="412" r="3.5"/>
+  </g>
+  <g id="language"/>
+  <g id="react" class="port far" style="--signal:#0bbce6">
+    <g>
+      <use href="#far" class="base-line"/>
+      <use href="#via" x="171" y="201"/>
+      <use href="#far" class="trace" id="react-still"/>
+      <use class="packet" href="#light-far"/>
+    </g>
+    <g transform="translate(102 106)">
+      <use href="#mount" transform="scale(.529)"/>
+      <g class="cap">
+        <use href="#small-cap" transform="scale(.529)"/>
+        <g transform="scale(.94 .80)" stroke="#00b9e9" stroke-width="4">
+          <ellipse rx="36" ry="14"/>
+          <ellipse rx="36" ry="14" transform="rotate(60)"/>
+          <ellipse rx="36" ry="14" transform="rotate(-60)"/>
+          <circle r="5.4" fill="#00b9e9" stroke="none"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g id="vue" class="port far" style="--signal:#27bb8a">
+    <g transform="translate(720) scale(-1 1)">
+      <use href="#far" class="base-line"/>
+      <use href="#via" x="171" y="201"/>
+      <use href="#far" class="trace" id="vue-still"/>
+      <use class="packet" href="#light-far"/>
+    </g>
+    <g transform="translate(618 106)">
+      <use href="#mount" transform="scale(.529)"/>
+      <g class="cap">
+        <use href="#small-cap" transform="scale(.529)"/>
+        <g transform="translate(0 2) scale(.92 .77)">
+          <path d="M-37-27h15L0 11l22-38h15L0 37Z" fill="#3bb780"/>
+          <path d="M-22-27h13L0-11l9-16h13L0 11Z" fill="#30445a"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g id="svelte" class="port near" style="--signal:#ff683d">
+    <g>
+      <use href="#near" class="base-line"/>
+      <use href="#via" x="217" y="371"/>
+      <use href="#near" class="trace" id="svelte-still"/>
+      <use class="packet" href="#light-near"/>
+    </g>
+    <g transform="translate(102 334)">
+      <use href="#mount" transform="scale(.529)"/>
+      <g class="cap">
+        <use href="#small-cap" transform="scale(.529)"/>
+        <!-- Svelte 标识来自 https://github.com/sveltejs/branding/blob/master/svelte-logo.svg -->
+        <g transform="scale(.566 .46) translate(-53.5 -64)">
+          <path d="M94.1566,22.8189c-10.4-14.8851-30.94-19.2971-45.7914-9.8348L22.2825,29.6078A29.9234,29.9234,0,0,0,8.7639,49.6506a31.5136,31.5136,0,0,0,3.1076,20.2318A30.0061,30.0061,0,0,0,7.3953,81.0653a31.8886,31.8886,0,0,0,5.4473,24.1157c10.4022,14.8865,30.9423,19.2966,45.7914,9.8348L84.7167,98.3921A29.9177,29.9177,0,0,0,98.2353,78.3493,31.5263,31.5263,0,0,0,95.13,58.117a30,30,0,0,0,4.4743-11.1824,31.88,31.88,0,0,0-5.4473-24.1157" fill="#ff3e00"/>
+          <path d="M45.8171,106.5815A20.7182,20.7182,0,0,1,23.58,98.3389a19.1739,19.1739,0,0,1-3.2766-14.5025,18.1886,18.1886,0,0,1,.6233-2.4357l.4912-1.4978,1.3363.9815a33.6443,33.6443,0,0,0,10.203,5.0978l.9694.2941-.0893.9675a5.8474,5.8474,0,0,0,1.052,3.8781,6.2389,6.2389,0,0,0,6.6952,2.485,5.7449,5.7449,0,0,0,1.6021-.7041L69.27,76.281a5.4306,5.4306,0,0,0,2.4506-3.631,5.7948,5.7948,0,0,0-.9875-4.3712,6.2436,6.2436,0,0,0-6.6978-2.4864,5.7427,5.7427,0,0,0-1.6.7036l-9.9532,6.3449a19.0329,19.0329,0,0,1-5.2965,2.3259,20.7181,20.7181,0,0,1-22.2368-8.2427,19.1725,19.1725,0,0,1-3.2766-14.5024,17.9885,17.9885,0,0,1,8.13-12.0513L55.8833,23.7472a19.0038,19.0038,0,0,1,5.3-2.3287A20.7182,20.7182,0,0,1,83.42,29.6611a19.1739,19.1739,0,0,1,3.2766,14.5025,18.4,18.4,0,0,1-.6233,2.4357l-.4912,1.4978-1.3356-.98a33.6175,33.6175,0,0,0-10.2037-5.1l-.9694-.2942.0893-.9675a5.8588,5.8588,0,0,0-1.052-3.878,6.2389,6.2389,0,0,0-6.6952-2.485,5.7449,5.7449,0,0,0-1.6021.7041L37.73,51.719a5.4218,5.4218,0,0,0-2.4487,3.63,5.7862,5.7862,0,0,0,.9856,4.3717,6.2437,6.2437,0,0,0,6.6978,2.4864,5.7652,5.7652,0,0,0,1.602-.7041l9.9519-6.3425a18.978,18.978,0,0,1,5.2959-2.3278,20.7181,20.7181,0,0,1,22.2368,8.2427,19.1725,19.1725,0,0,1,3.2766,14.5024,17.9977,17.9977,0,0,1-8.13,12.0532L51.1167,104.2528a19.0038,19.0038,0,0,1-5.3,2.3287" fill="#fff"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g id="lit" class="port near" style="--signal:#446aff">
+    <g transform="translate(720) scale(-1 1)">
+      <use href="#near" class="base-line"/>
+      <use href="#via" x="217" y="371"/>
+      <use href="#near" class="trace" id="lit-still"/>
+      <use class="packet" href="#light-near"/>
+    </g>
+    <g transform="translate(618 334)">
+      <use href="#mount" transform="scale(.529)"/>
+      <g class="cap">
+        <use href="#small-cap" transform="scale(.529)"/>
+        <!-- Lit 标识来自 https://lit.dev/images/logo.svg -->
+        <g transform="translate(0 -1) scale(.34 .282) translate(-80 -100)">
+          <path fill="#00e8ff" d="M40 120l20-60 90 90-30 50-40-40H60"/>
+          <path fill="#283198" d="M80 160V80l40-40v80M0 160l40 40v-80H20"/>
+          <path fill="#324fff" d="M40 120V40L80 0v80M120 200v-80l40-40v80M0 160V80l40 40"/>
+          <path fill="#00ffff" d="M40 200v-80l40 40"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(360 278) scale(1.07)">
+    <use href="#face" y="44" fill="#5e42a8" opacity=".38" filter="url(#air)"/>
+    <use href="#face" y="32" fill="#574694" opacity=".55" filter="url(#soft)"/>
+    <use href="#plate"/>
+    <use href="#face" fill="#7845ff" filter="url(#soft)" opacity=".6"/>
+    <use href="#wall" transform="translate(0 -4) scale(.95)" fill="url(#light-strip)"/>
+    <use href="#face" transform="translate(0 -13) scale(.97)" fill="#845aff" stroke="#f5ddff" stroke-width="5"/>
+    <use href="#plate" y="-37"/>
+    <use href="#face" transform="translate(0 -35) scale(.94)" fill="#5914ff" filter="url(#soft)" opacity=".6"/>
+    <use href="#face" transform="translate(0 -45) scale(.93)" fill="#5530c1" stroke="#9872ff" stroke-width="3"/>
+    <use href="#face" transform="translate(0 -50) scale(.92)" fill="#9568ff" stroke="#eee2ff" stroke-width="4"/>
+  </g>
+  <g transform="translate(360 159)">
+    <use href="#face" y="59" fill="#350d9b" stroke="#6635e2" stroke-width="1.5"/>
+    <use href="#face" y="56" fill="#8452ff"/>
+    <use href="#body" y="52" fill="url(#uv)" stroke="#6639e3" stroke-width="1.3"/>
+    <use href="#face" transform="translate(0 4) scale(.92)" fill="#9564ff" stroke="#ab82ff" stroke-width="2.6"/>
+    <use href="#face" transform="scale(.92)" fill="url(#cap)" stroke="url(#key-edge)" stroke-width="3"/>
+    <use href="#face" transform="scale(.87)" stroke="url(#key-edge)" stroke-width="2" opacity=".88"/>
+    <g transform="scale(3.08 2.28) translate(-32 -29)">
+      <g transform="translate(0 3)" stroke="#370cae" opacity=".78" filter="url(#bloom)">
+        <use href="#u"/>
+        <use href="#prompt"/>
+      </g>
+      <use href="#u" y="2.2" stroke="#c5b1ff"/>
+      <use href="#prompt" y="2.2" stroke="#42bebf"/>
+      <use href="#u" stroke="white"/>
+      <use href="#prompt" stroke="url(#mint)"/>
+    </g>
+    <g stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5">
+      <g id="html" class="raw">
+        <g transform="scale(-1 1)">
+          <use href="#rim" class="trace" id="html-still"/>
+          <use class="packet" href="#light-rim"/>
+        </g>
+        <g transform="matrix(.85 .492 0 .85 -81 72)">
+          <use href="#html-symbol" y="-2" stroke="#4914be"/>
+          <use href="#html-symbol" class="ring" stroke="currentColor" filter="url(#bloom)"/>
+          <use href="#html-symbol" stroke="currentColor"/>
+        </g>
+      </g>
+      <g id="css" class="raw">
+        <g>
+          <use href="#rim" class="trace" id="css-still"/>
+          <use class="packet" href="#light-rim"/>
+        </g>
+        <g transform="matrix(.85 -.492 0 .85 81 72)">
+          <use href="#css-symbol" y="-2" stroke="#3405a4"/>
+          <use href="#css-symbol" class="ring" stroke="currentColor" filter="url(#bloom)"/>
+          <use href="#css-symbol" stroke="currentColor"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

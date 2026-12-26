@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" fill="none">
+  <title>uivs</title>
+  <style>
+    @media (max-width: 24px) {
+      .detail { display: none; }
+      #prompt { stroke-width: 7.3; transform: translate(0,-1px); }
+    }
+  </style>
+  <defs>
+    <linearGradient id="skirt">
+      <stop stop-color="#3512a2"/>
+      <stop offset=".1" stop-color="#7948fa"/>
+      <stop offset=".23" stop-color="#5022cf"/>
+      <stop offset=".7" stop-color="#330992"/>
+      <stop offset=".9" stop-color="#5021d7"/>
+      <stop offset="1" stop-color="#2d0791"/>
+    </linearGradient>
+    <linearGradient id="key" x1=".1" y1="0" x2=".72" y2="1">
+      <stop stop-color="#976dff"/>
+      <stop offset=".4" stop-color="#672efa"/>
+      <stop offset="1" stop-color="#4410cc"/>
+    </linearGradient>
+    <linearGradient id="shine" x2=".23" y2="1">
+      <stop stop-color="#fff" stop-opacity=".7"/>
+      <stop offset=".44" stop-color="#e4d8ff" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#dacbff" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="mint" x2=".98" y2="1">
+      <stop stop-color="#d9fff8"/>
+      <stop offset="1" stop-color="#62f8de"/>
+    </linearGradient>
+    <radialGradient id="gleam" cx=".23" cy="0" r=".86">
+      <stop stop-color="#c2b4ff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#9970ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="white" x2=".14" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".66" stop-color="#fdfbff"/>
+      <stop offset="1" stop-color="#e9e4ff"/>
+    </linearGradient>
+    <path id="top" d="M32 1C44 1 50 1 55 4.5Q63 10 63 23V35Q63 48 55 53.5C50 57 44 57 32 57S14 57 9 53.5Q1 48 1 35V23Q1 10 9 4.5C14 1 20 1 32 1Z"/>
+    <path id="u" d="M15 19.5v12c0 3.6 1.1 5.3 4.2 7.1l9.3 5.3q3.5 2 7 0l9.3-5.3C47.9 36.8 49 35.1 49 31.5v-12" stroke-width="8.5"/>
+    <path id="prompt" d="m28 12 9 8.5-9 8.5" stroke-linejoin="round" stroke-width="6.8"/>
+  </defs>
+  <use href="#top" y="6" fill="url(#skirt)"/>
+  <use href="#top" fill="url(#key)"/>
+  <use href="#top" fill="url(#gleam)"/>
+  <use class="detail" href="#top" transform="translate(1.6 1.45) scale(.95)" stroke="url(#shine)" stroke-width=".92"/>
+  <g stroke-linecap="round">
+    <g class="detail" stroke="#380599" opacity=".7" transform="translate(0 1.8)">
+      <use href="#u"/>
+      <use href="#prompt"/>
+    </g>
+    <use class="detail" href="#u" y=".8" stroke="#c7b7ff"/>
+    <use href="#u" stroke="url(#white)"/>
+    <use class="detail" href="#prompt" y=".8" stroke="#50bcdd"/>
+    <use href="#prompt" stroke="url(#mint)"/>
+  </g>
+</svg>
