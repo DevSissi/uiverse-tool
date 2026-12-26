@@ -62,6 +62,20 @@ for (const part of [
 // survive so `xlink:href` becomes `xlinkHref` rather than a bare `href`.
 check('namespaced attribute', react({ type: 'icon', html: '<svg><use xlink:href="#a"/></svg>' }).includes('xlinkHref="#a"'));
 
+const choices = react({
+  type: 'form',
+  html: [
+    '<input type="checkbox" checked="">',
+    '<input type="radio" value="a" checked>',
+    '<input type="radio" value="b">',
+    '<my-toggle checked></my-toggle>',
+  ].join(''),
+});
+check('checkbox starts checked but stays editable', choices.includes('<input type="checkbox" defaultChecked />'));
+check('radio starts checked but stays editable', choices.includes('<input type="radio" value="a" defaultChecked />'));
+check('unchecked radio stays unchecked', choices.includes('<input type="radio" value="b" />'));
+check('custom element keeps checked', choices.includes('<my-toggle checked>'));
+
 // Sibling roots need a fragment, a single root must not gain one.
 const multiRoot = react({
   type: 'checkbox',
